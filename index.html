@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eduardo Hernandez — Mechanical Engineer</title>
+  <meta name="description" content="Portfolio of Eduardo Hernandez — mechanical engineering projects, experience, and contact information." />
+  <meta property="og:title" content="Eduardo Hernandez — Mechanical Engineer" />
+  <meta property="og:description" content="Mechanical engineering portfolio: projects, experience, CAD, test data, and publications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.com" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #0b0c0e; --card:#121317; --muted:#a8b3cf; --text:#e8ecf1; --brand:#6ee7b7; --accent:#89b4fa; --ring:#1f2937;
+      --shadow: 0 10px 25px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.2);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#fafafa; --card:#ffffff; --muted:#4b5563; --text:#0b0c0e; --brand:#059669; --accent:#1d4ed8; --ring:#d1d5db; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; position:sticky; top:0; backdrop-filter: blur(8px); background: color-mix(in hsl, var(--bg) 85%, transparent); padding: 14px 24px; border-bottom:1px solid var(--ring); z-index:10; }
+    .nav .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+    .nav .brand .dot { width:12px; height:12px; border-radius:999px; background:var(--brand); box-shadow:0 0 12px var(--brand); }
+    .nav .links { display:flex; gap:18px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; border:1px solid var(--ring); background: linear-gradient(180deg, color-mix(in hsl, var(--card) 92%, transparent), color-mix(in hsl, var(--card) 85%, transparent)); color:var(--text); box-shadow: var(--shadow); transition: transform .1s ease; }
+    .btn:hover { transform: translateY(-1px); text-decoration:none; }
+    .btn.ghost { background: transparent; box-shadow:none; }
+
+    .hero { display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; align-items:center; padding: 54px 24px 32px; }
+    .card { background: var(--card); border:1px solid var(--ring); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height:1.15; margin:8px 0 10px; }
+    .hero p { color: var(--muted); margin:0 0 18px; }
+    .badges { display:flex; flex-wrap:wrap; gap:10px; }
+    .badge { font-size: 13px; padding:6px 10px; border-radius:999px; border:1px dashed var(--ring); color:var(--muted); }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top: 6px; }
+    .headshot { aspect-ratio: 1/1; width:100%; border-radius: 22px; object-fit: cover; border:1px solid var(--ring); }
+
+    section { margin: 32px 0; }
+    section h2 { margin: 0 0 14px; font-size: clamp(22px, 2.8vw, 30px); }
+
+    /* Experience */
+    .timeline { display:grid; gap:14px; }
+    .exp { display:grid; grid-template-columns: 1fr auto; gap:10px; padding:16px; border-radius: 16px; border:1px solid var(--ring); background: color-mix(in hsl, var(--card) 92%, transparent); }
+    .exp h3 { margin:0; font-size:18px; }
+    .exp .org { color: var(--muted); font-weight:600; }
+    .exp .meta { color: var(--muted); font-size: 14px; }
+    .exp ul { margin: 8px 0 0 18px; padding: 0; }
+
+    /* Projects */
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; } .col-4, .col-6 { grid-column: span 12; } }
+
+    .project { display:flex; flex-direction:column; gap:12px; padding:14px; border-radius:16px; border:1px solid var(--ring); background: linear-gradient(180deg, color-mix(in hsl, var(--card) 96%, transparent), color-mix(in hsl, var(--card) 88%, transparent)); }
+    .project img { width:100%; aspect-ratio: 16/9; object-fit: cover; border-radius:12px; border:1px solid var(--ring); }
+    .project h3 { margin:0; font-size:18px; }
+    .project .stack { display:flex; gap:8px; flex-wrap:wrap; }
+    .chip { font-size:12px; padding:4px 10px; border-radius:999px; border:1px solid var(--ring); color: var(--muted); }
+    .metrics { display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size: 14px; }
+
+    /* Skills */
+    .skills { display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* Contact */
+    .contact { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+    @media (max-width: 780px) { .contact { grid-template-columns: 1fr; } }
+
+    footer { margin: 40px 0 20px; color: var(--muted); text-align:center; }
+
+    /* Print-friendly (for recruiters who print pages) */
+    @media print {
+      .nav, .cta a[href^='mailto:'], .cta a[href^='https://www.linkedin.com'] { display:none !important; }
+      .card, .project, .exp { box-shadow: none; }
+      a { color: black; text-decoration: underline; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eduardo Hernandez",
+    "url": "https://your-domain.com",
+    "jobTitle": "Mechanical Engineer",
+    "alumniOf": {"@type":"CollegeOrUniversity","name":"Harvey Mudd College"},
+    "sameAs": ["https://www.linkedin.com/in/YOUR-LINKEDIN", "https://github.com/YOUR-GITHUB"],
+    "email": "mailto:you@your-domain.com"
+  }
+  </script>
+</head>
+<body>
+  <header class="nav wrap" role="navigation" aria-label="Main">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> <span>Eduardo Hernandez</span></div>
+    <nav class="links" aria-label="Section links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="/resume.pdf" class="btn" aria-label="Open resume PDF">Resume ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="card">
+        <h1 id="intro-title">Mechanical Engineer focused on sensors, test, and rugged mechanisms</h1>
+        <p>Junior at Harvey Mudd College building low‑mass sensor payloads, embedded systems, and test rigs. Seeking Summer 2026 mechanical/structures internship.</p>
+        <div class="badges" aria-label="Highlights">
+          <span class="badge">ESP32‑S3 • I²C • SD logging</span>
+          <span class="badge">CAD: Fusion 360</span>
+          <span class="badge">DFM/DFA • GD&T</span>
+          <span class="badge">Thermal/vibe test</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="mailto:you@your-domain.com?subject=Interview%20Invitation%20—%20Eduardo" aria-label="Email Eduardo">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN" rel="noopener" target="_blank" aria-label="Open LinkedIn profile">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/YOUR-GITHUB" rel="noopener" target="_blank" aria-label="Open GitHub profile">GitHub</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="headshot" src="/headshot.jpg" alt="Portrait of Eduardo Hernandez" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected Projects</h2>
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="project col-6" itemscope itemtype="https://schema.org/CreativeWork">
+          <img src="/images/venus-array.jpg" alt="Sphere housing with 32 BME280 sensors mounted" loading="lazy" itemprop="image"/>
+          <div>
+            <h3 itemprop="name">32‑Sensor Atmospheric Array for Venus Concept</h3>
+            <p itemprop="description">Multiplexed BME280 network (3× TCA9548A) on ESP32‑S3 with microSD logging and TFT UX. Designed a 3D‑printed spherical housing for high‑altitude drop tests (~30 km) and validated telemetry and thermal behavior.</p>
+          </div>
+          <div class="stack" aria-label="Technologies">
+            <span class="chip">ESP32‑S3</span>
+            <span class="chip">I²C Multiplexing</span>
+            <span class="chip">SdFat</span>
+            <span class="chip">ST7789 TFT</span>
+            <span class="chip">Fusion 360</span>
+          </div>
+          <div class="metrics" aria-label="Key results">
+            <span>⏱ 1 Hz logging × 32 sensors</span>
+            <span>📦 Payload mass &lt; 2.5 kg</span>
+            <span>🌡 ΔT drift &lt; 0.3°C/hr</span>
+          </div>
+          <p>
+            <a href="https://github.com/YOUR-GITHUB/venus-array" target="_blank" rel="noopener">Code</a> ·
+            <a href="/docs/venus-brief.pdf" target="_blank" rel="noopener">1‑page brief</a> ·
+            <a href="/media/venus-demo.mp4" target="_blank" rel="noopener">Demo video</a>
+          </p>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project col-6" itemscope itemtype="https://schema.org/CreativeWork">
+          <img src="/images/cnt-sensor.jpg" alt="Paper-based CNT ammonia sensor on copper tape electrodes" loading="lazy" itemprop="image"/>
+          <div>
+            <h3 itemprop="name">CNT‑Based Ammonia Chemiresistor</h3>
+            <p itemprop="description">Drop‑cast pristine MWCNTs on filter paper with copper‑tape electrodes. Characterized response to NH₃ via conductivity changes; designed low‑noise readout and calibration routine.</p>
+          </div>
+          <div class="stack">
+            <span class="chip">CNTs</span>
+            <span class="chip">Analog Front‑End</span>
+            <span class="chip">Curve Fitting</span>
+          </div>
+          <div class="metrics">
+            <span>📈 Sensitivity &gt; 3% / 50 ppm</span>
+            <span>🔁 20× cycles</span>
+          </div>
+          <p>
+            <a href="https://github.com/YOUR-GITHUB/cnt-ammonia" target="_blank" rel="noopener">Code</a> ·
+            <a href="/docs/cnt-poster.pdf" target="_blank" rel="noopener">Poster</a>
+          </p>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project col-12" itemscope itemtype="https://schema.org/CreativeWork">
+          <img src="/images/test-rig.jpg" alt="Vibration test fixture with accelerometers and DAQ" loading="lazy" itemprop="image"/>
+          <div>
+            <h3 itemprop="name">Vibration Test Rig &amp; Data Pipeline</h3>
+            <p itemprop="description">Designed an aluminum fixture for sinusoids and random vibe using off‑the‑shelf shakers. Built Python pipeline for FFTs and modal analysis; produced qualification report.</p>
+          </div>
+          <div class="stack">
+            <span class="chip">Vibe Test</span>
+            <span class="chip">DAQ</span>
+            <span class="chip">Python</span>
+          </div>
+          <p>
+            <a href="/docs/vibe-report.pdf" target="_blank" rel="noopener">Qualification report</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title">Experience</h2>
+      <div class="timeline">
+        <article class="exp">
+          <div>
+            <h3>Mechanical Engineering Intern <span class="org">— Honeybee Robotics (Blue Origin)</span></h3>
+            <ul>
+              <li>Designed test fixtures and verified tolerance stack‑ups for space‑rated mechanisms.</li>
+              <li>Ran thermal/vibe tests; authored procedures and results reports.</li>
+              <li>Collaborated with EE on sensor integration and harness routing.</li>
+            </ul>
+          </div>
+          <div class="meta">Summer 2026 · Pasadena, CA</div>
+        </article>
+        <article class="exp">
+          <div>
+            <h3>Undergraduate Researcher <span class="org">— Harvey Mudd College</span></h3>
+            <ul>
+              <li>Built embedded data‑logging platform with 32 sensors and robust fault handling.</li>
+              <li>CAD of spherical housing; executed drop‑test plan and risk analysis.</li>
+            </ul>
+          </div>
+          <div class="meta">2025 — Present · Claremont, CA</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="card">
+        <div class="skills" aria-label="Skill tags">
+          <span class="chip">CAD: Fusion 360</span>
+          <span class="chip">Manufacturing: FDM, Laser, CNC basics</span>
+          <span class="chip">Drawings &amp; GD&amp;T</span>
+          <span class="chip">DFM/DFA</span>
+          <span class="chip">Sensors &amp; DAQ</span>
+          <span class="chip">Embedded C++ (Arduino/ESP32)</span>
+          <span class="chip">Python for data/plots</span>
+          <span class="chip">Test plans &amp; reports</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="contact">
+        <div class="card">
+          <p><strong>Email:</strong> <a href="mailto:you@your-domain.com">you@your-domain.com</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">linkedin.com/in/YOUR-LINKEDIN</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener">github.com/YOUR-GITHUB</a></p>
+        </div>
+        <div class="card">
+          <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
+            <label for="name">Name</label><br/>
+            <input id="name" name="name" required style="width:100%; padding:10px; margin:6px 0 12px; border-radius:10px; border:1px solid var(--ring); background:transparent; color:var(--text)" />
+            <label for="email">Email</label><br/>
+            <input id="email" name="email" type="email" required style="width:100%; padding:10px; margin:6px 0 12px; border-radius:10px; border:1px solid var(--ring); background:transparent; color:var(--text)" />
+            <label for="message">Message</label><br/>
+            <textarea id="message" name="message" rows="5" required style="width:100%; padding:10px; margin:6px 0 12px; border-radius:10px; border:1px solid var(--ring); background:transparent; color:var(--text)"></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Eduardo Hernandez. Built with plain HTML/CSS. <a href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
